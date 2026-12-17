@@ -56,25 +56,6 @@
   }
 }
 
-.food-card__badge {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  background: var(--app-accent);
-  color: #fff;
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 0.2rem 0.5rem;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-
-  i {
-    font-size: 0.6rem;
-  }
-}
-
 .food-card__body {
   padding: 0.75rem 0.85rem 0.9rem;
   display: flex;
@@ -98,31 +79,6 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 1.9em;
-}
-
-.food-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.7rem;
-  color: var(--app-text-muted);
-}
-
-.food-card__rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-
-  i {
-    color: var(--app-accent);
-    font-size: 0.65rem;
-  }
-}
-
-.food-card__spice i {
-  color: var(--app-danger);
-  font-size: 0.65rem;
-  margin-right: 1px;
 }
 
 .food-card__footer {

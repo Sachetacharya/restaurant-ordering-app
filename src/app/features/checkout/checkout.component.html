@@ -78,7 +78,7 @@
         <div class="summary-item" *ngFor="let item of items$ | async">
           <span class="summary-item__qty">{{ item.quantity }}x</span>
           <span class="summary-item__name">{{ item.menuItem.name }}</span>
-          <span class="summary-item__price">{{ item.unitPrice * item.quantity | currency }}</span>
+          <span class="summary-item__price">{{ item.unitPrice * item.quantity | nrsCurrency }}</span>
         </div>
       </div>
 
@@ -86,24 +86,24 @@
 
       <div class="summary-row">
         <span>Subtotal</span>
-        <span>{{ totals.subtotal | currency }}</span>
+        <span>{{ totals.subtotal | nrsCurrency }}</span>
       </div>
       <div class="summary-row">
         <span>Delivery fee</span>
-        <span>{{ totals.deliveryFee === 0 ? 'Free' : (totals.deliveryFee | currency) }}</span>
+        <span>{{ totals.deliveryFee === 0 ? 'Free' : (totals.deliveryFee | nrsCurrency) }}</span>
       </div>
       <div class="summary-row">
         <span>Tax</span>
-        <span>{{ totals.tax | currency }}</span>
+        <span>{{ totals.tax | nrsCurrency }}</span>
       </div>
       <div class="summary-row summary-row--total">
         <span>Total</span>
-        <span>{{ totals.total | currency }}</span>
+        <span>{{ totals.total | nrsCurrency }}</span>
       </div>
     </section>
 
     <button type="submit" class="place-order-btn" [disabled]="submitting">
-      Place order &middot; {{ totals.total | currency }}
+      Place order &middot; {{ totals.total | nrsCurrency }}
     </button>
   </form>
 </div>

@@ -34,8 +34,8 @@ export class MenuService {
     return this.menuData$.pipe(map((data) => data.items));
   }
 
-  getPopularItems(): Observable<MenuItem[]> {
-    return this.getItems().pipe(map((items) => items.filter((item) => item.isPopular)));
+  getFeaturedItems(count = 4): Observable<MenuItem[]> {
+    return this.getItems().pipe(map((items) => items.slice(0, count)));
   }
 
   getItemsByCategory(categoryId: string): Observable<MenuItem[]> {
@@ -56,8 +56,7 @@ export class MenuService {
           ? items.filter(
               (item) =>
                 item.name.toLowerCase().includes(query) ||
-                item.description.toLowerCase().includes(query) ||
-                item.tags.some((tag) => tag.toLowerCase().includes(query))
+                item.description.toLowerCase().includes(query)
             )
           : items
       )

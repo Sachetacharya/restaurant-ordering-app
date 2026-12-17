@@ -37,12 +37,12 @@
 
   <section class="home-section">
     <div class="section-title">
-      Popular right now
+      Featured dishes
       <a routerLink="/menu" class="section-title__link">See all</a>
     </div>
     <div class="scroll-row">
       <app-food-item-card
-        *ngFor="let item of popularItems$ | async"
+        *ngFor="let item of featuredItems$ | async"
         [item]="item"
         layout="row"
         (view)="viewItem($event)"

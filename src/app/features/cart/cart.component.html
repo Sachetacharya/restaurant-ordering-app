@@ -12,7 +12,7 @@
       *ngIf="(amountToFreeDelivery$ | async) as remaining"
     >
       <i class="pi pi-truck"></i>
-      Add {{ remaining | currency }} more for free delivery
+      Add {{ remaining | nrsCurrency }} more for free delivery
     </div>
 
     <div class="cart-list">
@@ -21,15 +21,12 @@
 
         <div class="cart-item__body">
           <h3 class="cart-item__name">{{ item.menuItem.name }}</h3>
-          <p class="cart-item__options text-muted" *ngIf="item.selectedOptions.length">
-            {{ optionsSummary(item) }}
-          </p>
           <p class="cart-item__instructions text-muted" *ngIf="item.specialInstructions">
             "{{ item.specialInstructions }}"
           </p>
 
           <div class="cart-item__footer">
-            <span class="cart-item__price">{{ item.unitPrice * item.quantity | currency }}</span>
+            <span class="cart-item__price">{{ item.unitPrice * item.quantity | nrsCurrency }}</span>
             <app-quantity-stepper
               size="sm"
               [quantity]="item.quantity"
@@ -44,7 +41,7 @@
     <div class="cart-summary card-surface">
       <div class="cart-summary__row">
         <span>Subtotal</span>
-        <span>{{ (subtotal$ | async) | currency }}</span>
+        <span>{{ (subtotal$ | async) | nrsCurrency }}</span>
       </div>
       <p class="cart-summary__note text-muted">
         Delivery fee and tax are calculated at checkout.

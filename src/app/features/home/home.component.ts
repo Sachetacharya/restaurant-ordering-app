@@ -16,7 +16,7 @@ import { RestaurantInfo } from '../../core/models/restaurant.model';
 export class HomeComponent implements OnInit {
   restaurant$!: Observable<RestaurantInfo>;
   categories$!: Observable<MenuCategory[]>;
-  popularItems$!: Observable<MenuItem[]>;
+  featuredItems$!: Observable<MenuItem[]>;
   searchTerm = '';
 
   constructor(
@@ -29,7 +29,7 @@ export class HomeComponent implements OnInit {
   ngOnInit(): void {
     this.restaurant$ = this.menuService.getRestaurant();
     this.categories$ = this.menuService.getCategories();
-    this.popularItems$ = this.menuService.getPopularItems();
+    this.featuredItems$ = this.menuService.getFeaturedItems();
   }
 
   goToCategory(categoryId: string): void {
@@ -47,10 +47,6 @@ export class HomeComponent implements OnInit {
   }
 
   quickAdd(item: MenuItem): void {
-    if (item.optionGroups?.some((group) => group.required)) {
-      this.viewItem(item);
-      return;
-    }
     this.cartService.addItem(item, 1);
     this.messageService.add({
       severity: 'success',

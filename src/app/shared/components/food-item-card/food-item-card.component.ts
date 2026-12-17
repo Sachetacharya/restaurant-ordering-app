@@ -13,14 +13,6 @@ export class FoodItemCardComponent {
   @Output() view = new EventEmitter<MenuItem>();
   @Output() quickAdd = new EventEmitter<MenuItem>();
 
-  get hasRequiredOptions(): boolean {
-    return !!this.item.optionGroups?.some((group) => group.required);
-  }
-
-  get spiceLevelArray(): number[] {
-    return this.item.spiceLevel ? Array(this.item.spiceLevel).fill(0) : [];
-  }
-
   onAddClick(event: Event): void {
     event.stopPropagation();
     this.quickAdd.emit(this.item);

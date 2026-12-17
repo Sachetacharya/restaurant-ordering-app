@@ -33,26 +33,26 @@
       <div class="order-item" *ngFor="let item of order.items">
         <span class="order-item__qty">{{ item.quantity }}x</span>
         <span class="order-item__name">{{ item.menuItem.name }}</span>
-        <span>{{ item.unitPrice * item.quantity | currency }}</span>
+        <span>{{ item.unitPrice * item.quantity | nrsCurrency }}</span>
       </div>
 
       <p-divider></p-divider>
 
       <div class="summary-row">
         <span>Subtotal</span>
-        <span>{{ order.totals.subtotal | currency }}</span>
+        <span>{{ order.totals.subtotal | nrsCurrency }}</span>
       </div>
       <div class="summary-row">
         <span>Delivery fee</span>
-        <span>{{ order.totals.deliveryFee === 0 ? 'Free' : (order.totals.deliveryFee | currency) }}</span>
+        <span>{{ order.totals.deliveryFee === 0 ? 'Free' : (order.totals.deliveryFee | nrsCurrency) }}</span>
       </div>
       <div class="summary-row">
         <span>Tax</span>
-        <span>{{ order.totals.tax | currency }}</span>
+        <span>{{ order.totals.tax | nrsCurrency }}</span>
       </div>
       <div class="summary-row summary-row--total">
         <span>Total paid</span>
-        <span>{{ order.totals.total | currency }}</span>
+        <span>{{ order.totals.total | nrsCurrency }}</span>
       </div>
     </div>
 

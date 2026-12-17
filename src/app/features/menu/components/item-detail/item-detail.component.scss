@@ -46,19 +46,6 @@
   }
 }
 
-.item-detail__rating,
-.item-detail__calories {
-  font-size: 0.78rem;
-  color: var(--app-text-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-
-  i {
-    color: var(--app-accent);
-  }
-}
-
 .item-detail__name {
   font-size: 1.15rem;
   margin-bottom: 0.3rem;
@@ -73,70 +60,6 @@
   font-weight: 700;
   font-size: 1.05rem;
   margin-bottom: 1rem;
-}
-
-.item-detail__group {
-  border-top: 1px solid var(--app-border);
-  padding: 0.85rem 0;
-}
-
-.item-detail__group-title {
-  font-weight: 600;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.6rem;
-}
-
-.item-detail__required {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--app-primary);
-  background: var(--app-primary-tint);
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-}
-
-.item-detail__options {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.item-detail__option {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--app-radius-sm);
-  background: var(--app-surface-muted);
-  cursor: pointer;
-  font-size: 0.85rem;
-
-  &--active {
-    background: var(--app-primary-tint);
-    outline: 1px solid var(--app-primary);
-  }
-
-  input {
-    accent-color: var(--app-primary);
-  }
-}
-
-.item-detail__option-label {
-  flex: 1;
-}
-
-.item-detail__option-price {
-  color: var(--app-text-muted);
-  font-size: 0.78rem;
-}
-
-.item-detail__error {
-  color: var(--app-danger);
-  font-size: 0.75rem;
-  margin-top: 0.35rem;
 }
 
 .item-detail__instructions {

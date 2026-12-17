@@ -51,8 +51,7 @@ export class MenuComponent implements OnInit, OnDestroy {
           const matchesQuery =
             !query ||
             item.name.toLowerCase().includes(query) ||
-            item.description.toLowerCase().includes(query) ||
-            item.tags.some((tag) => tag.toLowerCase().includes(query));
+            item.description.toLowerCase().includes(query);
           return matchesCategory && matchesQuery;
         });
       })
@@ -104,10 +103,6 @@ export class MenuComponent implements OnInit, OnDestroy {
   }
 
   quickAdd(item: MenuItem): void {
-    if (item.optionGroups?.some((group) => group.required)) {
-      this.openItem(item);
-      return;
-    }
     this.cartService.addItem(item, 1);
     this.messageService.add({
       severity: 'success',

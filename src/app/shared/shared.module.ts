@@ -8,6 +8,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { BottomNavComponent } from './components/bottom-nav/bottom-nav.component';
 import { FoodItemCardComponent } from './components/food-item-card/food-item-card.component';
 import { QuantityStepperComponent } from './components/quantity-stepper/quantity-stepper.component';
+import { NrsCurrencyPipe } from './pipes/nrs-currency.pipe';
 
 const COMPONENTS = [
   HeaderComponent,
@@ -17,8 +18,8 @@ const COMPONENTS = [
 ];
 
 @NgModule({
-  declarations: [...COMPONENTS],
+  declarations: [...COMPONENTS, NrsCurrencyPipe],
   imports: [CommonModule, FormsModule, RouterModule, AppPrimeNgModule],
-  exports: [CommonModule, FormsModule, RouterModule, AppPrimeNgModule, ...COMPONENTS]
+  exports: [CommonModule, FormsModule, RouterModule, AppPrimeNgModule, ...COMPONENTS, NrsCurrencyPipe]
 })
 export class SharedModule {}

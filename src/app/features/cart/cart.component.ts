@@ -37,10 +37,6 @@ export class CartComponent implements OnInit {
     );
   }
 
-  optionsSummary(item: CartItem): string {
-    return item.selectedOptions.map((option) => option.optionLabel).join(', ');
-  }
-
   updateQuantity(cartItemId: string, quantity: number): void {
     this.cartService.updateQuantity(cartItemId, quantity);
   }
