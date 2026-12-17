@@ -5,8 +5,8 @@
     "address": "221 Market Street, San Francisco, CA",
     "rating": 4.6,
     "etaMinutes": "25-35",
-    "deliveryFee": 2.99,
-    "freeDeliveryThreshold": 35,
+    "deliveryFee": 60,
+    "freeDeliveryThreshold": 1200,
     "taxRate": 0.0875
   },
   "categories": [
@@ -20,36 +20,36 @@
     { "id": "beverages", "name": "Beverages", "icon": "pi-filter" }
   ],
   "items": [
-    { "id": "s1", "categoryId": "starters", "name": "Crispy Vegetable Spring Rolls", "description": "Hand-rolled rolls packed with cabbage, carrot and glass noodles, served with sweet chilli dip.", "price": 6.99, "image": "🥟", "isVeg": true },
-    { "id": "s2", "categoryId": "starters", "name": "Paneer Tikka Skewers", "description": "Chargrilled cottage cheese marinated in yoghurt and tandoori spice.", "price": 8.49, "image": "🍢", "isVeg": true },
-    { "id": "s3", "categoryId": "starters", "name": "Chicken 65", "description": "Deep-fried chicken bites tossed in curry leaves, garlic and red chilli.", "price": 8.99, "image": "🍗", "isVeg": false },
-    { "id": "s4", "categoryId": "starters", "name": "Masala Papad", "description": "Crisp lentil wafer topped with onion, tomato and tangy chaat masala.", "price": 3.49, "image": "🌯", "isVeg": true },
+    { "id": "s1", "categoryId": "starters", "name": "Crispy Vegetable Spring Rolls", "description": "Hand-rolled rolls packed with cabbage, carrot and glass noodles, served with sweet chilli dip.", "price": 180, "image": "🥟", "isVeg": true },
+    { "id": "s2", "categoryId": "starters", "name": "Paneer Tikka Skewers", "description": "Chargrilled cottage cheese marinated in yoghurt and tandoori spice.", "price": 220, "image": "🍢", "isVeg": true },
+    { "id": "s3", "categoryId": "starters", "name": "Chicken 65", "description": "Deep-fried chicken bites tossed in curry leaves, garlic and red chilli.", "price": 240, "image": "🍗", "isVeg": false },
+    { "id": "s4", "categoryId": "starters", "name": "Masala Papad", "description": "Crisp lentil wafer topped with onion, tomato and tangy chaat masala.", "price": 90, "image": "🌯", "isVeg": true },
 
-    { "id": "p1", "categoryId": "pizza", "name": "Margherita Pizza", "description": "San Marzano tomato, fresh mozzarella and basil on a hand-stretched crust.", "price": 11.99, "image": "🍕", "isVeg": true },
-    { "id": "p2", "categoryId": "pizza", "name": "Tandoori Paneer Pizza", "description": "Spiced paneer, peppers and red onion with a mint drizzle.", "price": 13.49, "image": "🍕", "isVeg": true },
-    { "id": "p3", "categoryId": "pizza", "name": "Pepperoni Pizza", "description": "Double pepperoni, mozzarella and a crisp pepperoni crisp finish.", "price": 13.99, "image": "🍕", "isVeg": false },
+    { "id": "p1", "categoryId": "pizza", "name": "Margherita Pizza", "description": "San Marzano tomato, fresh mozzarella and basil on a hand-stretched crust.", "price": 650, "image": "🍕", "isVeg": true },
+    { "id": "p2", "categoryId": "pizza", "name": "Tandoori Paneer Pizza", "description": "Spiced paneer, peppers and red onion with a mint drizzle.", "price": 720, "image": "🍕", "isVeg": true },
+    { "id": "p3", "categoryId": "pizza", "name": "Pepperoni Pizza", "description": "Double pepperoni, mozzarella and a crisp pepperoni crisp finish.", "price": 750, "image": "🍕", "isVeg": false },
 
-    { "id": "b1", "categoryId": "burgers", "name": "Classic Smash Burger", "description": "Double smashed beef patty, American cheese, pickles and house sauce.", "price": 9.99, "image": "🍔", "isVeg": false },
-    { "id": "b2", "categoryId": "burgers", "name": "Spicy Paneer Burger", "description": "Crumb-fried paneer patty, sriracha mayo and slaw in a toasted bun.", "price": 8.49, "image": "🍔", "isVeg": true },
-    { "id": "b3", "categoryId": "burgers", "name": "Grilled Chicken Burger", "description": "Buttermilk-marinated grilled chicken breast with lettuce and chipotle aioli.", "price": 9.49, "image": "🍔", "isVeg": false },
+    { "id": "b1", "categoryId": "burgers", "name": "Classic Smash Burger", "description": "Double smashed beef patty, American cheese, pickles and house sauce.", "price": 380, "image": "🍔", "isVeg": false },
+    { "id": "b2", "categoryId": "burgers", "name": "Spicy Paneer Burger", "description": "Crumb-fried paneer patty, sriracha mayo and slaw in a toasted bun.", "price": 320, "image": "🍔", "isVeg": true },
+    { "id": "b3", "categoryId": "burgers", "name": "Grilled Chicken Burger", "description": "Buttermilk-marinated grilled chicken breast with lettuce and chipotle aioli.", "price": 360, "image": "🍔", "isVeg": false },
 
-    { "id": "r1", "categoryId": "biryani", "name": "Hyderabadi Chicken Biryani", "description": "Slow-cooked basmati rice layered with spiced chicken and saffron.", "price": 12.99, "image": "🍚", "isVeg": false },
-    { "id": "r2", "categoryId": "biryani", "name": "Vegetable Dum Biryani", "description": "Fragrant basmati rice dum-cooked with garden vegetables and fried onions.", "price": 10.99, "image": "🍚", "isVeg": true },
-    { "id": "r3", "categoryId": "biryani", "name": "Jeera Rice", "description": "Steamed basmati rice tempered with cumin and ghee.", "price": 4.99, "image": "🍚", "isVeg": true },
+    { "id": "r1", "categoryId": "biryani", "name": "Hyderabadi Chicken Biryani", "description": "Slow-cooked basmati rice layered with spiced chicken and saffron.", "price": 480, "image": "🍚", "isVeg": false },
+    { "id": "r2", "categoryId": "biryani", "name": "Vegetable Dum Biryani", "description": "Fragrant basmati rice dum-cooked with garden vegetables and fried onions.", "price": 400, "image": "🍚", "isVeg": true },
+    { "id": "r3", "categoryId": "biryani", "name": "Jeera Rice", "description": "Steamed basmati rice tempered with cumin and ghee.", "price": 180, "image": "🍚", "isVeg": true },
 
-    { "id": "c1", "categoryId": "curries", "name": "Butter Chicken", "description": "Tandoori chicken simmered in a velvety tomato-butter gravy.", "price": 12.49, "image": "🍛", "isVeg": false },
-    { "id": "c2", "categoryId": "curries", "name": "Paneer Butter Masala", "description": "Cottage cheese cubes in a rich cashew-tomato gravy.", "price": 11.49, "image": "🍛", "isVeg": true },
-    { "id": "c3", "categoryId": "curries", "name": "Lamb Rogan Josh", "description": "Slow-braised lamb in a Kashmiri chilli and yoghurt gravy.", "price": 14.99, "image": "🍛", "isVeg": false },
-    { "id": "c4", "categoryId": "curries", "name": "Dal Tadka", "description": "Yellow lentils tempered with cumin, garlic and ghee.", "price": 8.99, "image": "🍛", "isVeg": true },
+    { "id": "c1", "categoryId": "curries", "name": "Butter Chicken", "description": "Tandoori chicken simmered in a velvety tomato-butter gravy.", "price": 460, "image": "🍛", "isVeg": false },
+    { "id": "c2", "categoryId": "curries", "name": "Paneer Butter Masala", "description": "Cottage cheese cubes in a rich cashew-tomato gravy.", "price": 420, "image": "🍛", "isVeg": true },
+    { "id": "c3", "categoryId": "curries", "name": "Lamb Rogan Josh", "description": "Slow-braised lamb in a Kashmiri chilli and yoghurt gravy.", "price": 560, "image": "🍛", "isVeg": false },
+    { "id": "c4", "categoryId": "curries", "name": "Dal Tadka", "description": "Yellow lentils tempered with cumin, garlic and ghee.", "price": 280, "image": "🍛", "isVeg": true },
 
-    { "id": "n1", "categoryId": "breads", "name": "Garlic Naan", "description": "Tandoor-baked flatbread brushed with garlic butter.", "price": 3.49, "image": "🥙", "isVeg": true },
-    { "id": "n2", "categoryId": "breads", "name": "Butter Roti", "description": "Whole-wheat flatbread finished with a touch of butter.", "price": 2.49, "image": "🥙", "isVeg": true },
+    { "id": "n1", "categoryId": "breads", "name": "Garlic Naan", "description": "Tandoor-baked flatbread brushed with garlic butter.", "price": 70, "image": "🥙", "isVeg": true },
+    { "id": "n2", "categoryId": "breads", "name": "Butter Roti", "description": "Whole-wheat flatbread finished with a touch of butter.", "price": 50, "image": "🥙", "isVeg": true },
 
-    { "id": "d1", "categoryId": "desserts", "name": "Gulab Jamun", "description": "Warm milk-solid dumplings soaked in cardamom-rose syrup.", "price": 4.99, "image": "🍮", "isVeg": true },
-    { "id": "d2", "categoryId": "desserts", "name": "Chocolate Brownie", "description": "Fudgy double-chocolate brownie with a molten centre.", "price": 5.49, "image": "🍫", "isVeg": true },
+    { "id": "d1", "categoryId": "desserts", "name": "Gulab Jamun", "description": "Warm milk-solid dumplings soaked in cardamom-rose syrup.", "price": 150, "image": "🍮", "isVeg": true },
+    { "id": "d2", "categoryId": "desserts", "name": "Chocolate Brownie", "description": "Fudgy double-chocolate brownie with a molten centre.", "price": 190, "image": "🍫", "isVeg": true },
 
-    { "id": "v1", "categoryId": "beverages", "name": "Mango Lassi", "description": "Chilled yoghurt smoothie blended with Alphonso mango pulp.", "price": 3.99, "image": "🥤", "isVeg": true },
-    { "id": "v2", "categoryId": "beverages", "name": "Masala Chai", "description": "Spiced black tea brewed with milk, ginger and cardamom.", "price": 2.99, "image": "☕", "isVeg": true },
-    { "id": "v3", "categoryId": "beverages", "name": "Fresh Lime Soda", "description": "Sparkling soda with fresh lime, mint and a hint of salt.", "price": 2.99, "image": "🥤", "isVeg": true }
+    { "id": "v1", "categoryId": "beverages", "name": "Mango Lassi", "description": "Chilled yoghurt smoothie blended with Alphonso mango pulp.", "price": 140, "image": "🥤", "isVeg": true },
+    { "id": "v2", "categoryId": "beverages", "name": "Masala Chai", "description": "Spiced black tea brewed with milk, ginger and cardamom.", "price": 60, "image": "☕", "isVeg": true },
+    { "id": "v3", "categoryId": "beverages", "name": "Fresh Lime Soda", "description": "Sparkling soda with fresh lime, mint and a hint of salt.", "price": 90, "image": "🥤", "isVeg": true }
   ]
 }
