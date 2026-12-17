@@ -1,0 +1,23 @@
+<div class="stepper" [class.stepper--sm]="size === 'sm'">
+  <button
+    type="button"
+    class="stepper__btn"
+    (click)="decrement()"
+    [disabled]="quantity <= min && !allowRemoveBelowMin"
+    attr.aria-label="Decrease quantity"
+  >
+    <i class="pi" [ngClass]="quantity <= min && allowRemoveBelowMin ? 'pi-trash' : 'pi-minus'"></i>
+  </button>
+
+  <span class="stepper__value" aria-live="polite">{{ quantity }}</span>
+
+  <button
+    type="button"
+    class="stepper__btn stepper__btn--accent"
+    (click)="increment()"
+    [disabled]="quantity >= max"
+    attr.aria-label="Increase quantity"
+  >
+    <i class="pi pi-plus"></i>
+  </button>
+</div>

@@ -1,0 +1,87 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [resizable]="false"
+  styleClass="item-detail-dialog"
+  [style]="{ width: '100%', maxWidth: '30rem' }"
+  (onHide)="dismiss()"
+>
+  <ng-container *ngIf="item as food">
+    <div class="item-detail">
+      <div class="item-detail__media">
+        <span aria-hidden="true">{{ food.image }}</span>
+      </div>
+
+      <div class="item-detail__badges">
+        <span class="food-card__veg" [class.food-card__veg--non]="!food.isVeg"></span>
+        <p-tag *ngIf="food.isPopular" severity="warning" value="Popular" icon="pi pi-star-fill"></p-tag>
+        <span class="item-detail__rating" *ngIf="food.rating">
+          <i class="pi pi-star-fill"></i>{{ food.rating }}
+        </span>
+        <span class="item-detail__calories" *ngIf="food.calories">{{ food.calories }} kcal</span>
+      </div>
+
+      <h2 class="item-detail__name">{{ food.name }}</h2>
+      <p class="item-detail__desc text-muted">{{ food.description }}</p>
+      <p class="item-detail__price">{{ food.price | currency }}</p>
+
+      <div class="item-detail__group" *ngFor="let group of food.optionGroups">
+        <div class="item-detail__group-title">
+          {{ group.label }}
+          <span class="item-detail__required" *ngIf="group.required">Required</span>
+        </div>
+
+        <div class="item-detail__options">
+          <label
+            class="item-detail__option"
+            *ngFor="let option of group.options"
+            [class.item-detail__option--active]="isSelected(group.id, option.id)"
+          >
+            <input
+              *ngIf="!group.multiple"
+              type="radio"
+              [name]="group.id"
+              [checked]="isSelected(group.id, option.id)"
+              (change)="selectSingle(group.id, option.id)"
+            />
+            <input
+              *ngIf="group.multiple"
+              type="checkbox"
+              [checked]="isSelected(group.id, option.id)"
+              (change)="toggleMultiple(group.id, option.id)"
+            />
+            <span class="item-detail__option-label">{{ option.label }}</span>
+            <span class="item-detail__option-price" *ngIf="option.priceDelta">
+              +{{ option.priceDelta | currency }}
+            </span>
+          </label>
+        </div>
+
+        <p class="item-detail__error" *ngIf="isGroupInvalid(group)">
+          Please select {{ group.label | lowercase }}.
+        </p>
+      </div>
+
+      <div class="item-detail__instructions">
+        <label for="instructions">Special instructions</label>
+        <textarea
+          id="instructions"
+          rows="2"
+          placeholder="e.g. no onions, extra spicy"
+          [(ngModel)]="specialInstructions"
+        ></textarea>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template pTemplate="footer">
+    <div class="item-detail__footer" *ngIf="item as food">
+      <app-quantity-stepper [quantity]="quantity" (quantityChange)="updateQuantity($event)"></app-quantity-stepper>
+      <button type="button" class="item-detail__add" (click)="addToCart()">
+        Add to cart &middot; {{ totalPrice | currency }}
+      </button>
+    </div>
+  </ng-template>
+</p-dialog>

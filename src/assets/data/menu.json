@@ -1,0 +1,574 @@
+{
+  "restaurant": {
+    "name": "Spice Route Kitchen",
+    "tagline": "Fresh, fast, flavourful",
+    "address": "221 Market Street, San Francisco, CA",
+    "rating": 4.6,
+    "etaMinutes": "25-35",
+    "deliveryFee": 2.99,
+    "freeDeliveryThreshold": 35,
+    "taxRate": 0.0875
+  },
+  "categories": [
+    {
+      "id": "starters",
+      "name": "Starters",
+      "icon": "pi-sparkles"
+    },
+    {
+      "id": "pizza",
+      "name": "Pizza",
+      "icon": "pi-circle"
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "icon": "pi-box"
+    },
+    {
+      "id": "biryani",
+      "name": "Biryani & Rice",
+      "icon": "pi-sun"
+    },
+    {
+      "id": "curries",
+      "name": "Curries",
+      "icon": "pi-bolt"
+    },
+    {
+      "id": "breads",
+      "name": "Breads",
+      "icon": "pi-stop"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "icon": "pi-heart"
+    },
+    {
+      "id": "beverages",
+      "name": "Beverages",
+      "icon": "pi-filter"
+    }
+  ],
+  "items": [
+    {
+      "id": "s1",
+      "categoryId": "starters",
+      "name": "Crispy Vegetable Spring Rolls",
+      "description": "Hand-rolled rolls packed with cabbage, carrot and glass noodles, served with sweet chilli dip.",
+      "price": 6.99,
+      "image": "🥟",
+      "tags": [
+        "crispy",
+        "starter"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "spiceLevel": 1,
+      "calories": 320,
+      "rating": 4.5
+    },
+    {
+      "id": "s2",
+      "categoryId": "starters",
+      "name": "Paneer Tikka Skewers",
+      "description": "Chargrilled cottage cheese marinated in yoghurt and tandoori spice.",
+      "price": 8.49,
+      "image": "🍢",
+      "tags": [
+        "grilled",
+        "tandoor"
+      ],
+      "isVeg": true,
+      "spiceLevel": 2,
+      "calories": 410,
+      "rating": 4.7,
+      "optionGroups": [
+        {
+          "id": "s2-spice",
+          "label": "Spice level",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "id": "mild",
+              "label": "Mild",
+              "priceDelta": 0
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "id": "hot",
+              "label": "Extra hot",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "categoryId": "starters",
+      "name": "Chicken 65",
+      "description": "Deep-fried chicken bites tossed in curry leaves, garlic and red chilli.",
+      "price": 8.99,
+      "image": "🍗",
+      "tags": [
+        "spicy",
+        "fried"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "spiceLevel": 3,
+      "calories": 450,
+      "rating": 4.6
+    },
+    {
+      "id": "s4",
+      "categoryId": "starters",
+      "name": "Masala Papad",
+      "description": "Crisp lentil wafer topped with onion, tomato and tangy chaat masala.",
+      "price": 3.49,
+      "image": "🌯",
+      "tags": [
+        "crunchy",
+        "light"
+      ],
+      "isVeg": true,
+      "spiceLevel": 1,
+      "calories": 140,
+      "rating": 4.2
+    },
+    {
+      "id": "p1",
+      "categoryId": "pizza",
+      "name": "Margherita Pizza",
+      "description": "San Marzano tomato, fresh mozzarella and basil on a hand-stretched crust.",
+      "price": 11.99,
+      "image": "🍕",
+      "tags": [
+        "classic",
+        "cheesy"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "calories": 820,
+      "rating": 4.8,
+      "optionGroups": [
+        {
+          "id": "p1-size",
+          "label": "Size",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "id": "sm",
+              "label": "10\" Small",
+              "priceDelta": 0
+            },
+            {
+              "id": "md",
+              "label": "12\" Medium",
+              "priceDelta": 3
+            },
+            {
+              "id": "lg",
+              "label": "16\" Large",
+              "priceDelta": 6
+            }
+          ]
+        },
+        {
+          "id": "p1-crust",
+          "label": "Crust",
+          "required": false,
+          "multiple": false,
+          "options": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "priceDelta": 0
+            },
+            {
+              "id": "thin",
+              "label": "Thin crust",
+              "priceDelta": 0
+            },
+            {
+              "id": "stuffed",
+              "label": "Cheese-stuffed crust",
+              "priceDelta": 2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "categoryId": "pizza",
+      "name": "Tandoori Paneer Pizza",
+      "description": "Spiced paneer, peppers and red onion with a mint drizzle.",
+      "price": 13.49,
+      "image": "🍕",
+      "tags": [
+        "fusion",
+        "cheesy"
+      ],
+      "isVeg": true,
+      "spiceLevel": 2,
+      "calories": 880,
+      "rating": 4.5,
+      "optionGroups": [
+        {
+          "id": "p2-size",
+          "label": "Size",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "id": "sm",
+              "label": "10\" Small",
+              "priceDelta": 0
+            },
+            {
+              "id": "md",
+              "label": "12\" Medium",
+              "priceDelta": 3
+            },
+            {
+              "id": "lg",
+              "label": "16\" Large",
+              "priceDelta": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "categoryId": "pizza",
+      "name": "Pepperoni Pizza",
+      "description": "Double pepperoni, mozzarella and a crisp pepperoni crisp finish.",
+      "price": 13.99,
+      "image": "🍕",
+      "tags": [
+        "meaty"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "calories": 960,
+      "rating": 4.7,
+      "optionGroups": [
+        {
+          "id": "p3-size",
+          "label": "Size",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "id": "sm",
+              "label": "10\" Small",
+              "priceDelta": 0
+            },
+            {
+              "id": "md",
+              "label": "12\" Medium",
+              "priceDelta": 3
+            },
+            {
+              "id": "lg",
+              "label": "16\" Large",
+              "priceDelta": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "categoryId": "burgers",
+      "name": "Classic Smash Burger",
+      "description": "Double smashed beef patty, American cheese, pickles and house sauce.",
+      "price": 9.99,
+      "image": "🍔",
+      "tags": [
+        "beef",
+        "smash"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "calories": 710,
+      "rating": 4.6,
+      "optionGroups": [
+        {
+          "id": "b1-addons",
+          "label": "Add-ons",
+          "required": false,
+          "multiple": true,
+          "options": [
+            {
+              "id": "bacon",
+              "label": "Crispy bacon",
+              "priceDelta": 1.5
+            },
+            {
+              "id": "extra-cheese",
+              "label": "Extra cheese",
+              "priceDelta": 1
+            },
+            {
+              "id": "fried-egg",
+              "label": "Fried egg",
+              "priceDelta": 1.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "categoryId": "burgers",
+      "name": "Spicy Paneer Burger",
+      "description": "Crumb-fried paneer patty, sriracha mayo and slaw in a toasted bun.",
+      "price": 8.49,
+      "image": "🍔",
+      "tags": [
+        "vegetarian",
+        "spicy"
+      ],
+      "isVeg": true,
+      "spiceLevel": 2,
+      "calories": 580,
+      "rating": 4.4
+    },
+    {
+      "id": "b3",
+      "categoryId": "burgers",
+      "name": "Grilled Chicken Burger",
+      "description": "Buttermilk-marinated grilled chicken breast with lettuce and chipotle aioli.",
+      "price": 9.49,
+      "image": "🍔",
+      "tags": [
+        "grilled"
+      ],
+      "isVeg": false,
+      "calories": 620,
+      "rating": 4.5
+    },
+    {
+      "id": "r1",
+      "categoryId": "biryani",
+      "name": "Hyderabadi Chicken Biryani",
+      "description": "Slow-cooked basmati rice layered with spiced chicken and saffron.",
+      "price": 12.99,
+      "image": "🍚",
+      "tags": [
+        "signature"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "spiceLevel": 2,
+      "calories": 760,
+      "rating": 4.9
+    },
+    {
+      "id": "r2",
+      "categoryId": "biryani",
+      "name": "Vegetable Dum Biryani",
+      "description": "Fragrant basmati rice dum-cooked with garden vegetables and fried onions.",
+      "price": 10.99,
+      "image": "🍚",
+      "tags": [
+        "vegetarian"
+      ],
+      "isVeg": true,
+      "spiceLevel": 1,
+      "calories": 640,
+      "rating": 4.5
+    },
+    {
+      "id": "r3",
+      "categoryId": "biryani",
+      "name": "Jeera Rice",
+      "description": "Steamed basmati rice tempered with cumin and ghee.",
+      "price": 4.99,
+      "image": "🍚",
+      "tags": [
+        "side"
+      ],
+      "isVeg": true,
+      "calories": 310,
+      "rating": 4.3
+    },
+    {
+      "id": "c1",
+      "categoryId": "curries",
+      "name": "Butter Chicken",
+      "description": "Tandoori chicken simmered in a velvety tomato-butter gravy.",
+      "price": 12.49,
+      "image": "🍛",
+      "tags": [
+        "signature",
+        "creamy"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "spiceLevel": 1,
+      "calories": 690,
+      "rating": 4.9
+    },
+    {
+      "id": "c2",
+      "categoryId": "curries",
+      "name": "Paneer Butter Masala",
+      "description": "Cottage cheese cubes in a rich cashew-tomato gravy.",
+      "price": 11.49,
+      "image": "🍛",
+      "tags": [
+        "vegetarian",
+        "creamy"
+      ],
+      "isVeg": true,
+      "spiceLevel": 1,
+      "calories": 640,
+      "rating": 4.7
+    },
+    {
+      "id": "c3",
+      "categoryId": "curries",
+      "name": "Lamb Rogan Josh",
+      "description": "Slow-braised lamb in a Kashmiri chilli and yoghurt gravy.",
+      "price": 14.99,
+      "image": "🍛",
+      "tags": [
+        "spicy"
+      ],
+      "isVeg": false,
+      "spiceLevel": 3,
+      "calories": 720,
+      "rating": 4.6
+    },
+    {
+      "id": "c4",
+      "categoryId": "curries",
+      "name": "Dal Tadka",
+      "description": "Yellow lentils tempered with cumin, garlic and ghee.",
+      "price": 8.99,
+      "image": "🍛",
+      "tags": [
+        "vegetarian",
+        "comfort"
+      ],
+      "isVeg": true,
+      "calories": 420,
+      "rating": 4.4
+    },
+    {
+      "id": "n1",
+      "categoryId": "breads",
+      "name": "Garlic Naan",
+      "description": "Tandoor-baked flatbread brushed with garlic butter.",
+      "price": 3.49,
+      "image": "🥙",
+      "tags": [
+        "baked"
+      ],
+      "isVeg": true,
+      "calories": 260,
+      "rating": 4.6
+    },
+    {
+      "id": "n2",
+      "categoryId": "breads",
+      "name": "Butter Roti",
+      "description": "Whole-wheat flatbread finished with a touch of butter.",
+      "price": 2.49,
+      "image": "🥙",
+      "tags": [
+        "baked"
+      ],
+      "isVeg": true,
+      "calories": 180,
+      "rating": 4.3
+    },
+    {
+      "id": "d1",
+      "categoryId": "desserts",
+      "name": "Gulab Jamun",
+      "description": "Warm milk-solid dumplings soaked in cardamom-rose syrup.",
+      "price": 4.99,
+      "image": "🍮",
+      "tags": [
+        "sweet"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "calories": 350,
+      "rating": 4.8
+    },
+    {
+      "id": "d2",
+      "categoryId": "desserts",
+      "name": "Chocolate Brownie",
+      "description": "Fudgy double-chocolate brownie with a molten centre.",
+      "price": 5.49,
+      "image": "🍫",
+      "tags": [
+        "sweet",
+        "chocolate"
+      ],
+      "isVeg": true,
+      "calories": 480,
+      "rating": 4.7
+    },
+    {
+      "id": "v1",
+      "categoryId": "beverages",
+      "name": "Mango Lassi",
+      "description": "Chilled yoghurt smoothie blended with Alphonso mango pulp.",
+      "price": 3.99,
+      "image": "🥤",
+      "tags": [
+        "cold",
+        "sweet"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "calories": 220,
+      "rating": 4.7
+    },
+    {
+      "id": "v2",
+      "categoryId": "beverages",
+      "name": "Masala Chai",
+      "description": "Spiced black tea brewed with milk, ginger and cardamom.",
+      "price": 2.99,
+      "image": "☕",
+      "tags": [
+        "hot"
+      ],
+      "isVeg": true,
+      "calories": 90,
+      "rating": 4.5
+    },
+    {
+      "id": "v3",
+      "categoryId": "beverages",
+      "name": "Fresh Lime Soda",
+      "description": "Sparkling soda with fresh lime, mint and a hint of salt.",
+      "price": 2.99,
+      "image": "🥤",
+      "tags": [
+        "cold",
+        "refreshing"
+      ],
+      "isVeg": true,
+      "calories": 60,
+      "rating": 4.4
+    }
+  ]
+}

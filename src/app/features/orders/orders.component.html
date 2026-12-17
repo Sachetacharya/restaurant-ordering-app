@@ -1,0 +1,70 @@
+<div class="page orders-page">
+  <ng-container *ngIf="order; else noOrder">
+    <div class="confirmation-hero card-surface">
+      <i class="pi pi-check-circle confirmation-hero__icon"></i>
+      <h2>Order confirmed!</h2>
+      <p class="text-muted">Order #{{ order.orderId }}</p>
+      <p class="confirmation-hero__eta">
+        <i class="pi pi-clock"></i>
+        Estimated {{ order.fulfillmentType === 'pickup' ? 'pickup' : 'delivery' }} in {{ order.estimatedMinutes }} min
+      </p>
+    </div>
+
+    <div class="tracking card-surface">
+      <div class="tracking__step" *ngFor="let step of trackingSteps; let i = index">
+        <div class="tracking__dot" [class.tracking__dot--active]="i <= activeStepIndex"></div>
+        <span [class.text-muted]="i > activeStepIndex">{{ step }}</span>
+      </div>
+    </div>
+
+    <div class="order-details card-surface">
+      <h3>Delivery details</h3>
+      <p><strong>{{ order.customer.fullName }}</strong></p>
+      <p class="text-muted">{{ order.customer.phone }} &middot; {{ order.customer.email }}</p>
+      <p class="text-muted" *ngIf="order.fulfillmentType === 'delivery' && order.address">
+        {{ order.address.line1 }}<span *ngIf="order.address.line2">, {{ order.address.line2 }}</span>,
+        {{ order.address.city }} {{ order.address.postalCode }}
+      </p>
+      <p class="text-muted" *ngIf="order.fulfillmentType === 'pickup'">Pickup at the restaurant</p>
+    </div>
+
+    <div class="order-details card-surface">
+      <h3>Items</h3>
+      <div class="order-item" *ngFor="let item of order.items">
+        <span class="order-item__qty">{{ item.quantity }}x</span>
+        <span class="order-item__name">{{ item.menuItem.name }}</span>
+        <span>{{ item.unitPrice * item.quantity | currency }}</span>
+      </div>
+
+      <p-divider></p-divider>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>{{ order.totals.subtotal | currency }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery fee</span>
+        <span>{{ order.totals.deliveryFee === 0 ? 'Free' : (order.totals.deliveryFee | currency) }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax</span>
+        <span>{{ order.totals.tax | currency }}</span>
+      </div>
+      <div class="summary-row summary-row--total">
+        <span>Total paid</span>
+        <span>{{ order.totals.total | currency }}</span>
+      </div>
+    </div>
+
+    <a routerLink="/home" class="back-home-btn">Back to home</a>
+  </ng-container>
+
+  <ng-template #noOrder>
+    <div class="cart-empty">
+      <i class="pi pi-receipt"></i>
+      <h2>No orders yet</h2>
+      <p class="text-muted">Your most recent order confirmation will show up here.</p>
+      <a routerLink="/menu" class="cart-empty__cta">Browse the menu</a>
+    </div>
+  </ng-template>
+</div>

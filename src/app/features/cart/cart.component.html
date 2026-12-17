@@ -1,0 +1,67 @@
+<div class="page cart-page" *ngIf="items$ | async as items">
+  <ng-container *ngIf="items.length; else emptyCart">
+    <div class="cart-header-row">
+      <h2 class="cart-header-row__title">{{ items.length }} item{{ items.length === 1 ? '' : 's' }} in cart</h2>
+      <button type="button" class="cart-header-row__clear" (click)="confirmClearCart()">
+        <i class="pi pi-trash"></i> Clear
+      </button>
+    </div>
+
+    <div
+      class="free-delivery-nudge"
+      *ngIf="(amountToFreeDelivery$ | async) as remaining"
+    >
+      <i class="pi pi-truck"></i>
+      Add {{ remaining | currency }} more for free delivery
+    </div>
+
+    <div class="cart-list">
+      <div class="cart-item card-surface" *ngFor="let item of items">
+        <div class="cart-item__media" aria-hidden="true">{{ item.menuItem.image }}</div>
+
+        <div class="cart-item__body">
+          <h3 class="cart-item__name">{{ item.menuItem.name }}</h3>
+          <p class="cart-item__options text-muted" *ngIf="item.selectedOptions.length">
+            {{ optionsSummary(item) }}
+          </p>
+          <p class="cart-item__instructions text-muted" *ngIf="item.specialInstructions">
+            "{{ item.specialInstructions }}"
+          </p>
+
+          <div class="cart-item__footer">
+            <span class="cart-item__price">{{ item.unitPrice * item.quantity | currency }}</span>
+            <app-quantity-stepper
+              size="sm"
+              [quantity]="item.quantity"
+              [allowRemoveBelowMin]="true"
+              (quantityChange)="updateQuantity(item.cartItemId, $event)"
+            ></app-quantity-stepper>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary card-surface">
+      <div class="cart-summary__row">
+        <span>Subtotal</span>
+        <span>{{ (subtotal$ | async) | currency }}</span>
+      </div>
+      <p class="cart-summary__note text-muted">
+        Delivery fee and tax are calculated at checkout.
+      </p>
+    </div>
+
+    <button type="button" class="cart-checkout-btn" (click)="goToCheckout()">
+      Proceed to checkout
+    </button>
+  </ng-container>
+
+  <ng-template #emptyCart>
+    <div class="empty-state">
+      <i class="pi pi-shopping-cart"></i>
+      <h2>Your cart is empty</h2>
+      <p class="text-muted">Looks like you haven't added anything yet.</p>
+      <a routerLink="/menu" class="empty-state__cta">Browse the menu</a>
+    </div>
+  </ng-template>
+</div>

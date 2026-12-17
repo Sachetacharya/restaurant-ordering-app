@@ -1,0 +1,68 @@
+<div class="page home-page">
+  <section class="hero card-surface">
+    <p class="hero__eyebrow">Delivering to your door</p>
+    <h2 class="hero__title">Craving something good?</h2>
+    <p class="hero__subtitle" *ngIf="restaurant$ | async as restaurant">
+      {{ restaurant.tagline }} &middot; {{ restaurant.etaMinutes }} min
+    </p>
+
+    <div class="hero__search" (click)="submitSearch()">
+      <i class="pi pi-search"></i>
+      <input
+        type="text"
+        placeholder="Search dishes, e.g. biryani"
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="submitSearch()"
+        (click)="$event.stopPropagation()"
+      />
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-title">
+      Order by category
+    </div>
+    <div class="scroll-row">
+      <button
+        type="button"
+        class="category-chip"
+        *ngFor="let category of categories$ | async"
+        (click)="goToCategory(category.id)"
+      >
+        <i class="pi" [ngClass]="category.icon"></i>
+        <span>{{ category.name }}</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-title">
+      Popular right now
+      <a routerLink="/menu" class="section-title__link">See all</a>
+    </div>
+    <div class="scroll-row">
+      <app-food-item-card
+        *ngFor="let item of popularItems$ | async"
+        [item]="item"
+        layout="row"
+        (view)="viewItem($event)"
+        (quickAdd)="quickAdd($event)"
+      ></app-food-item-card>
+    </div>
+  </section>
+
+  <section class="home-section perks">
+    <div class="perk">
+      <i class="pi pi-bolt"></i>
+      <span>Fast delivery</span>
+    </div>
+    <div class="perk">
+      <i class="pi pi-verified"></i>
+      <span>Fresh ingredients</span>
+    </div>
+    <div class="perk">
+      <i class="pi pi-shield"></i>
+      <span>Secure checkout</span>
+    </div>
+  </section>
+</div>

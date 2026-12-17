@@ -1,0 +1,109 @@
+<div class="page checkout-page" *ngIf="form">
+  <form [formGroup]="form" (ngSubmit)="placeOrder(totals)" *ngIf="totals$ | async as totals">
+    <section class="checkout-section card-surface">
+      <h2 class="checkout-section__title">Customer details</h2>
+
+      <div class="field">
+        <label for="fullName">Full name</label>
+        <input id="fullName" type="text" formControlName="fullName" placeholder="Jane Doe" />
+        <small class="field__error" *ngIf="isInvalid('fullName')">Enter your full name.</small>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" formControlName="phone" placeholder="(555) 123-4567" />
+        <small class="field__error" *ngIf="isInvalid('phone')">Enter a valid phone number.</small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="jane@example.com" />
+        <small class="field__error" *ngIf="isInvalid('email')">Enter a valid email address.</small>
+      </div>
+    </section>
+
+    <section class="checkout-section card-surface">
+      <h2 class="checkout-section__title">Delivery or pickup</h2>
+
+      <div class="fulfillment-toggle">
+        <label class="fulfillment-option" [class.fulfillment-option--active]="fulfillmentType === 'delivery'">
+          <input type="radio" formControlName="fulfillmentType" value="delivery" />
+          <i class="pi pi-truck"></i>
+          <span>Delivery</span>
+        </label>
+        <label class="fulfillment-option" [class.fulfillment-option--active]="fulfillmentType === 'pickup'">
+          <input type="radio" formControlName="fulfillmentType" value="pickup" />
+          <i class="pi pi-shopping-bag"></i>
+          <span>Pickup</span>
+        </label>
+      </div>
+
+      <div class="address-fields" formGroupName="address" *ngIf="fulfillmentType === 'delivery'">
+        <div class="field">
+          <label for="line1">Address line 1</label>
+          <input id="line1" type="text" formControlName="line1" placeholder="123 Main St" />
+          <small class="field__error" *ngIf="isInvalid('address.line1')">Enter your delivery address.</small>
+        </div>
+        <div class="field">
+          <label for="line2">Address line 2 (optional)</label>
+          <input id="line2" type="text" formControlName="line2" placeholder="Apt, suite, unit" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" type="text" formControlName="city" placeholder="San Francisco" />
+            <small class="field__error" *ngIf="isInvalid('address.city')">Required.</small>
+          </div>
+          <div class="field">
+            <label for="postalCode">Postal code</label>
+            <input id="postalCode" type="text" formControlName="postalCode" placeholder="94103" />
+            <small class="field__error" *ngIf="isInvalid('address.postalCode')">Required.</small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="instructions">Delivery instructions (optional)</label>
+          <input id="instructions" type="text" formControlName="instructions" placeholder="Gate code, floor, etc." />
+        </div>
+      </div>
+
+      <p class="pickup-note text-muted" *ngIf="fulfillmentType === 'pickup' && (restaurant$ | async) as restaurant">
+        <i class="pi pi-map-marker"></i> Pick up from {{ restaurant.address }}
+      </p>
+    </section>
+
+    <section class="checkout-section card-surface">
+      <h2 class="checkout-section__title">Order summary</h2>
+
+      <div class="summary-items">
+        <div class="summary-item" *ngFor="let item of items$ | async">
+          <span class="summary-item__qty">{{ item.quantity }}x</span>
+          <span class="summary-item__name">{{ item.menuItem.name }}</span>
+          <span class="summary-item__price">{{ item.unitPrice * item.quantity | currency }}</span>
+        </div>
+      </div>
+
+      <p-divider></p-divider>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>{{ totals.subtotal | currency }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery fee</span>
+        <span>{{ totals.deliveryFee === 0 ? 'Free' : (totals.deliveryFee | currency) }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax</span>
+        <span>{{ totals.tax | currency }}</span>
+      </div>
+      <div class="summary-row summary-row--total">
+        <span>Total</span>
+        <span>{{ totals.total | currency }}</span>
+      </div>
+    </section>
+
+    <button type="submit" class="place-order-btn" [disabled]="submitting">
+      Place order &middot; {{ totals.total | currency }}
+    </button>
+  </form>
+</div>

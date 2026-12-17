@@ -1,0 +1,74 @@
+<div class="page menu-page">
+  <div class="menu-search">
+    <i class="pi pi-search"></i>
+    <input
+      type="text"
+      placeholder="Search for dishes..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange($event)"
+      aria-label="Search the menu"
+    />
+    <button
+      type="button"
+      class="menu-search__clear"
+      *ngIf="searchTerm"
+      (click)="searchTerm = ''; onSearchChange('')"
+      aria-label="Clear search"
+    >
+      <i class="pi pi-times"></i>
+    </button>
+  </div>
+
+  <div class="scroll-row category-row">
+    <button
+      type="button"
+      class="category-pill"
+      [class.category-pill--active]="isCategorySelected(allCategoryId)"
+      (click)="selectCategory(allCategoryId)"
+    >
+      All
+    </button>
+    <button
+      type="button"
+      class="category-pill"
+      *ngFor="let category of categories$ | async"
+      [class.category-pill--active]="isCategorySelected(category.id)"
+      (click)="selectCategory(category.id)"
+    >
+      <i class="pi" [ngClass]="category.icon"></i>
+      {{ category.name }}
+    </button>
+  </div>
+
+  <ng-container *ngIf="filteredItems$ | async as items; else loadingState">
+    <p class="menu-count text-muted">{{ items.length }} dish{{ items.length === 1 ? '' : 'es' }}</p>
+
+    <div class="menu-grid" *ngIf="items.length; else emptyState">
+      <app-food-item-card
+        *ngFor="let item of items"
+        [item]="item"
+        (view)="openItem($event)"
+        (quickAdd)="quickAdd($event)"
+      ></app-food-item-card>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="menu-empty">
+        <i class="pi pi-search"></i>
+        <p>No dishes match your search.</p>
+      </div>
+    </ng-template>
+  </ng-container>
+
+  <ng-template #loadingState>
+    <div class="menu-grid">
+      <p-skeleton *ngFor="let _ of [1, 2, 3, 4]" height="12rem" borderRadius="1rem"></p-skeleton>
+    </div>
+  </ng-template>
+</div>
+
+<app-item-detail
+  [item]="selectedItem"
+  [(visible)]="itemDialogVisible"
+  (closed)="onDialogClosed()"
+></app-item-detail>

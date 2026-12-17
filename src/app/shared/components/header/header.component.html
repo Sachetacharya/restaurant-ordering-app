@@ -1,0 +1,34 @@
+<header class="app-header" [class.app-header--brand]="variant === 'brand'">
+  <ng-container *ngIf="variant === 'brand'; else pageHeader">
+    <div class="app-header__brand">
+      <div class="app-header__logo" aria-hidden="true">🍽️</div>
+      <div class="app-header__brand-text">
+        <h1 class="app-header__name">{{ restaurant?.name ?? title }}</h1>
+        <p class="app-header__meta text-muted" *ngIf="restaurant">
+          <i class="pi pi-map-marker"></i>
+          {{ restaurant.address }}
+        </p>
+      </div>
+      <div class="app-header__rating" *ngIf="restaurant">
+        <i class="pi pi-star-fill"></i>
+        {{ restaurant.rating }}
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #pageHeader>
+    <div class="app-header__page">
+      <button
+        type="button"
+        class="app-header__back"
+        *ngIf="showBack"
+        (click)="goBack()"
+        aria-label="Go back"
+      >
+        <i class="pi pi-arrow-left"></i>
+      </button>
+      <h1 class="app-header__title">{{ title }}</h1>
+      <span class="app-header__spacer"></span>
+    </div>
+  </ng-template>
+</header>
