@@ -1,18 +1,3 @@
-:host ::ng-deep .item-detail-dialog .p-dialog-header {
-  padding-bottom: 0;
-}
-
-.item-detail__media {
-  height: 9rem;
-  border-radius: var(--app-radius-md);
-  background: linear-gradient(135deg, var(--app-primary-tint), var(--app-secondary-tint));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  margin-bottom: 0.85rem;
-}
-
 .item-detail__badges {
   display: flex;
   align-items: center;

@@ -15,29 +15,27 @@
   }
 }
 
-.food-card__media {
-  position: relative;
-  height: 6.5rem;
+.food-card__body {
+  padding: 0.85rem;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--app-primary-tint), var(--app-secondary-tint));
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
 }
 
-.food-card__emoji {
-  font-size: 2.6rem;
-  line-height: 1;
+.food-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .food-card__veg {
-  position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
   width: 0.85rem;
   height: 0.85rem;
   border: 2px solid var(--app-secondary);
   border-radius: 3px;
   display: flex;
+  flex-shrink: 0;
 
   &::after {
     content: '';
@@ -54,14 +52,6 @@
       background: var(--app-danger);
     }
   }
-}
-
-.food-card__body {
-  padding: 0.75rem 0.85rem 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  flex: 1;
 }
 
 .food-card__name {
@@ -116,19 +106,8 @@
   }
 }
 
-/* Row layout: used in horizontal scrollers (e.g. Popular picks on Home) */
+/* Row layout: used in horizontal scrollers (e.g. Featured dishes on Home) */
 .food-card--row {
-  flex-direction: row;
-  width: 15.5rem;
+  width: 13.5rem;
   flex-shrink: 0;
-
-  .food-card__media {
-    height: auto;
-    width: 6.5rem;
-    flex-shrink: 0;
-  }
-
-  .food-card__body {
-    padding: 0.6rem 0.75rem;
-  }
 }

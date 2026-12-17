@@ -17,8 +17,6 @@
 
     <div class="cart-list">
       <div class="cart-item card-surface" *ngFor="let item of items">
-        <div class="cart-item__media" aria-hidden="true">{{ item.menuItem.image }}</div>
-
         <div class="cart-item__body">
           <h3 class="cart-item__name">{{ item.menuItem.name }}</h3>
           <p class="cart-item__instructions text-muted" *ngIf="item.specialInstructions">

@@ -10,10 +10,6 @@
 >
   <ng-container *ngIf="item as food">
     <div class="item-detail">
-      <div class="item-detail__media">
-        <span aria-hidden="true">{{ food.image }}</span>
-      </div>
-
       <div class="item-detail__badges">
         <span class="food-card__veg" [class.food-card__veg--non]="!food.isVeg"></span>
       </div>
