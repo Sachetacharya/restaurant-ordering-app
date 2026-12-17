@@ -69,5 +69,34 @@ vs. delivery, and cart-clearing after an order is placed).
 
 ## Deployment
 
-- **Source**: `<GitHub repo URL>`
-- **Live app**: `<hosting URL>`
+The project builds to static files (`dist/restaurant-ordering-app`), so any static host
+works. Config is already in the repo for the three common options:
+
+**Vercel** (`vercel.json` included)
+```bash
+npm i -g vercel
+vercel        # first deploy, follow the prompts
+vercel --prod
+```
+
+**Netlify** (`netlify.toml` included)
+```bash
+npm i -g netlify-cli
+netlify deploy --build          # preview
+netlify deploy --build --prod   # production
+```
+
+**GitHub Pages** (served from a project subpath, e.g. `username.github.io/restaurant-ordering-app`)
+```bash
+npm run build:gh-pages          # builds with --base-href /restaurant-ordering-app/,
+                                 # adds 404.html (SPA fallback) and .nojekyll
+npx angular-cli-ghpages --dir=dist/restaurant-ordering-app
+```
+If your repo name differs from `restaurant-ordering-app`, update the `--base-href` in
+the `build:gh-pages` script in `package.json` to match before running it.
+
+### Submission
+
+- **Full name**: Sachet Acharya
+- **GitHub repo**: `<add once pushed>`
+- **Live app**: `<add once deployed>`
