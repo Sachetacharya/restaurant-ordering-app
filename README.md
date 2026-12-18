@@ -60,12 +60,12 @@ npm run build    # output in dist/restaurant-ordering-app
 
 ## Functional coverage
 
-Home → browse categories → search → item detail with customization → add to cart →
-adjust quantities → cart review → checkout (customer details, delivery/pickup,
-address) → order review → place order → confirmation, all without a backend. The full
-flow was exercised end-to-end against a running dev server (category filter, search,
-required-option validation, pricing math including the free-delivery threshold, pickup
-vs. delivery, and cart-clearing after an order is placed).
+Home → browse categories → search → item detail → add to cart → adjust quantities →
+cart review → checkout (customer details, delivery/pickup, address) → order review →
+place order → confirmation, all without a backend. The full flow has been exercised
+end-to-end against both the dev server and the live deploy (category filter, search,
+pricing math including the free-delivery threshold, pickup vs. delivery, cart-clearing
+after an order is placed, and the service worker registering in the production build).
 
 ## Deployment
 
@@ -99,4 +99,4 @@ the `build:gh-pages` script in `package.json` to match before running it.
 
 - **Full name**: Sachet Acharya
 - **GitHub repo**: `<add once pushed>`
-- **Live app**: `<add once deployed>`
+- **Live app**: https://spice-route-kitchen-ordering.netlify.app
