@@ -11,7 +11,7 @@
 
       <div class="field">
         <label for="phone">Phone number</label>
-        <input id="phone" type="tel" formControlName="phone" placeholder="(555) 123-4567" />
+        <input id="phone" type="tel" formControlName="phone" placeholder="98XXXXXXXX" />
         <small class="field__error" *ngIf="isInvalid('phone')">Enter a valid phone number.</small>
       </div>
 
@@ -41,7 +41,7 @@
       <div class="address-fields" formGroupName="address" *ngIf="fulfillmentType === 'delivery'">
         <div class="field">
           <label for="line1">Address line 1</label>
-          <input id="line1" type="text" formControlName="line1" placeholder="123 Main St" />
+          <input id="line1" type="text" formControlName="line1" placeholder="Jhochhen Tol" />
           <small class="field__error" *ngIf="isInvalid('address.line1')">Enter your delivery address.</small>
         </div>
         <div class="field">
@@ -51,12 +51,12 @@
         <div class="field-row">
           <div class="field">
             <label for="city">City</label>
-            <input id="city" type="text" formControlName="city" placeholder="San Francisco" />
+            <input id="city" type="text" formControlName="city" placeholder="Kathmandu" />
             <small class="field__error" *ngIf="isInvalid('address.city')">Required.</small>
           </div>
           <div class="field">
             <label for="postalCode">Postal code</label>
-            <input id="postalCode" type="text" formControlName="postalCode" placeholder="94103" />
+            <input id="postalCode" type="text" formControlName="postalCode" placeholder="44600" />
             <small class="field__error" *ngIf="isInvalid('address.postalCode')">Required.</small>
           </div>
         </div>

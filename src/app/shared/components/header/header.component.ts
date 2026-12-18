@@ -18,7 +18,7 @@ interface HeaderRouteData {
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit, OnDestroy {
-  title = 'Spice Route Kitchen';
+  title = 'Namaste Kitchen';
   showBack = false;
   variant: 'brand' | 'page' = 'brand';
   restaurant: RestaurantInfo | null = null;
@@ -62,7 +62,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       deepest = deepest.firstChild;
     }
     const data = deepest.data as HeaderRouteData;
-    this.title = data.title ?? 'Spice Route Kitchen';
+    this.title = data.title ?? 'Namaste Kitchen';
     this.showBack = !!data.showBack;
     this.variant = data.variant ?? 'page';
   }

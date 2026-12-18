@@ -5,7 +5,7 @@ const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   {
     path: 'home',
-    data: { title: 'Spice Route Kitchen', variant: 'brand', showBack: false },
+    data: { title: 'Namaste Kitchen', variant: 'brand', showBack: false },
     loadChildren: () => import('./features/home/home.module').then((m) => m.HomeModule)
   },
   {

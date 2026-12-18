@@ -54,6 +54,6 @@ export class OrderService {
   private generateOrderId(): string {
     const datePart = new Date().toISOString().slice(2, 10).replace(/-/g, '');
     const randomPart = Math.floor(1000 + Math.random() * 9000);
-    return `SRK-${datePart}-${randomPart}`;
+    return `NK-${datePart}-${randomPart}`;
   }
 }

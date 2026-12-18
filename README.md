@@ -1,4 +1,4 @@
-# Spice Route Kitchen — Restaurant Online Ordering App
+# Namaste Kitchen — Restaurant Online Ordering App
 
 A mobile-first Progressive Web App for browsing a restaurant menu, building a cart, and
 checking out — built for the Software Engineer technical assessment (Restaurant Online
@@ -34,23 +34,18 @@ npm run build    # output in dist/restaurant-ordering-app
   - `features/{home,menu,cart,checkout,orders}` — one lazy-loaded route each.
 - **State**: `CartService` holds cart lines in a `BehaviorSubject`, mirrored to
   `localStorage` on every mutation and restored on load. Line items are keyed by
-  menu item + selected options, so the same dish with different customizations becomes
-  separate cart lines.
+  menu item + special instructions, so the same dish with different notes becomes a
+  separate cart line.
 - **Routing-driven header/title**: `AppComponent` renders a single fixed header and
   bottom nav around `<router-outlet>`; the header reads `title`/`showBack`/`variant`
   from route `data` so each feature module doesn't need to know about the shell.
-- **Item customization**: the item detail dialog (opened from any food card) renders
-  option groups (single or multi-select) driven entirely by the menu JSON, validates
-  required groups before allowing "Add to cart", and computes the live unit price from
-  selected option deltas.
 
 ## Design choices worth calling out
 
-- **No external/hotlinked food photography.** Dishes are represented with an emoji on a
-  gradient tile instead. This keeps the PWA fully offline-capable (no image requests to
-  cache or fail) and avoids using photos without a license. Swapping in real photography
-  only requires changing the `image` field in `assets/data/menu.json` and the card/dialog
-  templates that render it.
+- **Text-first dish cards, no photography.** `MenuItem` is deliberately minimal (id,
+  category, name, description, price, veg flag) with no image field, so there's nothing
+  to hotlink, license, or fail to load offline — a smaller, honestly-scoped mock fixture
+  rather than placeholder photos standing in for real menu photography.
 - **Pickup vs. delivery pricing** is computed by a single pure function
   (`core/utils/pricing.util.ts`) so the cart page, checkout page, and order confirmation
   can never disagree on totals.
