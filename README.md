@@ -1,97 +1,27 @@
-# Namaste Kitchen — Restaurant Online Ordering App
+# RestaurantOrderingApp
 
-A mobile-first Progressive Web App for browsing a restaurant menu, building a cart, and
-checking out — built for the Software Engineer technical assessment (Restaurant Online
-Ordering Application).
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.11.
 
-Built with **Angular 15** and **PrimeNG**, entirely client-side: menu data is a static JSON
-fixture, and the cart/last order are persisted to `localStorage`. No backend is required.
+## Development server
 
-## Running locally
+Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
 
-```bash
-npm install
-npm start        # ng serve, http://localhost:4200
-```
+## Code scaffolding
 
-Production build:
+Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
 
-```bash
-npm run build    # output in dist/restaurant-ordering-app
-```
+## Build
 
-## Architecture
+Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
-- **NgModules with lazy-loaded feature modules**, not standalone components. The brief
-  targets Angular 13–15, and standalone components only became stable in Angular 15, so
-  NgModules keep the app buildable across the full supported range.
-  - `core/` — singleton services (`MenuService`, `CartService`, `OrderService`), models,
-    and the pure `calculateTotals` pricing util.
-  - `shared/` — `SharedModule` aggregates `CommonModule`, `FormsModule`, `RouterModule`
-    and all PrimeNG modules used by feature pages, plus the reusable presentational
-    components (`app-header`, `app-bottom-nav`, `app-food-item-card`,
-    `app-quantity-stepper`).
-  - `features/{home,menu,cart,checkout,orders}` — one lazy-loaded route each.
-- **State**: `CartService` holds cart lines in a `BehaviorSubject`, mirrored to
-  `localStorage` on every mutation and restored on load. Line items are keyed by
-  menu item + special instructions, so the same dish with different notes becomes a
-  separate cart line.
-- **Routing-driven header/title**: `AppComponent` renders a single fixed header and
-  bottom nav around `<router-outlet>`; the header reads `title`/`showBack`/`variant`
-  from route `data` so each feature module doesn't need to know about the shell.
+## Running unit tests
 
-## Design choices worth calling out
+Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
 
-- **Text-first dish cards, no photography.** `MenuItem` is deliberately minimal (id,
-  category, name, description, price, veg flag) with no image field, so there's nothing
-  to hotlink, license, or fail to load offline — a smaller, honestly-scoped mock fixture
-  rather than placeholder photos standing in for real menu photography.
-- **Pickup vs. delivery pricing** is computed by a single pure function
-  (`core/utils/pricing.util.ts`) so the cart page, checkout page, and order confirmation
-  can never disagree on totals.
-- **PWA**: added via `ng add @angular/pwa` (service worker + manifest), with branded
-  icons generated from a single SVG. The service worker only runs in production builds
-  (`ng build`) since `ServiceWorkerModule.register(..., { enabled: !isDevMode() })`.
+## Running end-to-end tests
 
-## Functional coverage
+Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
 
-Home → browse categories → search → item detail → add to cart → adjust quantities →
-cart review → checkout (customer details, delivery/pickup, address) → order review →
-place order → confirmation, all without a backend. The full flow has been exercised
-end-to-end against both the dev server and the live deploy (category filter, search,
-pricing math including the free-delivery threshold, pickup vs. delivery, cart-clearing
-after an order is placed, and the service worker registering in the production build).
+## Further help
 
-## Deployment
-
-The project builds to static files (`dist/restaurant-ordering-app`), so any static host
-works. Config is already in the repo for the three common options:
-
-**Vercel** (`vercel.json` included)
-```bash
-npm i -g vercel
-vercel        # first deploy, follow the prompts
-vercel --prod
-```
-
-**Netlify** (`netlify.toml` included)
-```bash
-npm i -g netlify-cli
-netlify deploy --build          # preview
-netlify deploy --build --prod   # production
-```
-
-**GitHub Pages** (served from a project subpath, e.g. `username.github.io/restaurant-ordering-app`)
-```bash
-npm run build:gh-pages          # builds with --base-href /restaurant-ordering-app/,
-                                 # adds 404.html (SPA fallback) and .nojekyll
-npx angular-cli-ghpages --dir=dist/restaurant-ordering-app
-```
-If your repo name differs from `restaurant-ordering-app`, update the `--base-href` in
-the `build:gh-pages` script in `package.json` to match before running it.
-
-### Submission
-
-- **Full name**: Sachet Acharya
-- **GitHub repo**: https://github.com/Sachetacharya/restaurant-ordering-app
-- **Live app**: https://spice-route-kitchen-ordering.netlify.app
+To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
