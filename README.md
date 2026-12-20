@@ -93,5 +93,5 @@ the `build:gh-pages` script in `package.json` to match before running it.
 ### Submission
 
 - **Full name**: Sachet Acharya
-- **GitHub repo**: `<add once pushed>`
+- **GitHub repo**: https://github.com/Sachetacharya/restaurant-ordering-app
 - **Live app**: https://spice-route-kitchen-ordering.netlify.app
