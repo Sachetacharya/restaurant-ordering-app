@@ -3,21 +3,20 @@
     "name": "Namaste Kitchen",
     "tagline": "Fresh, fast, flavourful",
     "address": "Jhochhen Tol, Thamel, Kathmandu 44600",
-    "rating": 4.6,
     "etaMinutes": "25-35",
     "deliveryFee": 60,
     "freeDeliveryThreshold": 1200,
     "taxRate": 0.0875
   },
   "categories": [
-    { "id": "starters", "name": "Starters", "icon": "pi-sparkles" },
-    { "id": "pizza", "name": "Pizza", "icon": "pi-circle" },
-    { "id": "burgers", "name": "Burgers", "icon": "pi-box" },
-    { "id": "biryani", "name": "Biryani & Rice", "icon": "pi-sun" },
-    { "id": "curries", "name": "Curries", "icon": "pi-bolt" },
-    { "id": "breads", "name": "Breads", "icon": "pi-stop" },
-    { "id": "desserts", "name": "Desserts", "icon": "pi-heart" },
-    { "id": "beverages", "name": "Beverages", "icon": "pi-filter" }
+    { "id": "starters", "name": "Starters" },
+    { "id": "pizza", "name": "Pizza" },
+    { "id": "burgers", "name": "Burgers" },
+    { "id": "biryani", "name": "Biryani & Rice" },
+    { "id": "curries", "name": "Curries" },
+    { "id": "breads", "name": "Breads" },
+    { "id": "desserts", "name": "Desserts" },
+    { "id": "beverages", "name": "Beverages" }
   ],
   "items": [
     { "id": "s1", "categoryId": "starters", "name": "Crispy Vegetable Spring Rolls", "description": "Hand-rolled rolls packed with cabbage, carrot and glass noodles, served with sweet chilli dip.", "price": 180, "isVeg": true },

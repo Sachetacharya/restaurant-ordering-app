@@ -4,7 +4,6 @@ export interface RestaurantInfo {
   name: string;
   tagline: string;
   address: string;
-  rating: number;
   etaMinutes: string;
   deliveryFee: number;
   freeDeliveryThreshold: number;

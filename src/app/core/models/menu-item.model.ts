@@ -10,5 +10,4 @@ export interface MenuItem {
 export interface MenuCategory {
   id: string;
   name: string;
-  icon: string;
 }

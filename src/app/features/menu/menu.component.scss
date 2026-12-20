@@ -52,10 +52,6 @@
   color: var(--app-text);
   cursor: pointer;
 
-  i {
-    font-size: 0.8rem;
-  }
-
   &--active {
     background: var(--app-primary);
     border-color: var(--app-primary);
